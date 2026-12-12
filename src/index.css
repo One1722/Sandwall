@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-sand: #f4e4c1;
+  --color-sand-dark: #e2c99a;
+  --color-sea: #7cc6de;
+  --color-sea-deep: #4fa3c4;
+  --color-foam: #ffffff;
+  --color-rock: #9aa5b1;
+  --color-castle: #e8836b;
+  --color-shell: #f6b8c8;
+  --color-ink: #3b3a36;
+  /* Extras for sandbags, the card and perfect-score dots */
+  --color-bag: #d4a96a;
+  --color-paper: #fffbf3;
+  --color-gold: #f2c14e;
+
+  --font-sans: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-tile: inset 0 -3px 0 rgb(0 0 0 / 0.08), inset 0 2px 0 rgb(255 255 255 / 0.4);
+  --shadow-tile-wet: inset 0 0 0 3px #ffffff, inset 0 -3px 0 rgb(0 0 0 / 0.06);
+
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-pop: pop 0.25s ease-out;
+  /* Backdrop: durations are set per element */
+  --animate-wave: wave-slide linear infinite;
+  --animate-drift: cloud-drift ease-in-out infinite alternate;
+  --animate-bob: gull-bob ease-in-out infinite alternate;
+
+  @keyframes wave-slide {
+    to { transform: translateX(calc(var(--w) * -1)); }
+  }
+  @keyframes cloud-drift {
+    to { transform: translateX(18vw); }
+  }
+  @keyframes gull-bob {
+    from { transform: translate(0, 0) rotate(-3deg); }
+    to { transform: translate(1.2vw, -0.8vh) rotate(3deg); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+}
+
+/* Frosted panel floating over the backdrop (add your own rounded-* and padding). */
+@utility glass {
+  @apply bg-paper/80 shadow-lg ring-1 shadow-ink/15 ring-white/70 backdrop-blur-md;
+}
+
+@layer base {
+  body {
+    /* Fallback while the backdrop paints */
+    @apply bg-[#dff1f6] font-sans text-ink antialiased;
+  }
+  button {
+    @apply cursor-pointer disabled:cursor-default;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
