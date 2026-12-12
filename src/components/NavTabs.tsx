@@ -16,7 +16,7 @@ export function NavTabs({ view, onChange }: { view: View; onChange: (v: View) =>
           aria-current={t.view === view ? 'page' : undefined}
           onClick={() => onChange(t.view)}
           className={`h-11 rounded-xl text-base font-extrabold transition-colors ${
-            t.view === view ? 'bg-sea-deep text-white shadow-[0_2px_0_#3a86a3]' : 'text-ink/70 active:bg-sand'
+            t.view === view ? 'bg-sea-ink text-white shadow-[0_2px_0_#1a566b]' : 'text-ink/80 active:bg-sand'
           }`}
         >
           {t.label}

@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MAX_ATTEMPTS } from '../game/attempts'
 import { indicesOf } from '../game/board'
+import { clearMemoryFallback } from './storage'
 import { canReveal, ghostCells, initGame, initPractice, reducer, saveGame, savedBestScore, type Action, type GameState } from './gameReducer'
 
 // Minimal in-memory localStorage so persistence can be tested under node.
 function stubStorage() {
+  clearMemoryFallback()
   const data = new Map<string, string>()
   vi.stubGlobal('localStorage', {
     getItem: (k: string) => data.get(k) ?? null,

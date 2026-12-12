@@ -35,7 +35,7 @@ export function Modal({ title, onClose, children }: Props) {
             type="button"
             aria-label="Close"
             onClick={close}
-            className="grid size-11 place-items-center rounded-full text-xl text-ink/70 hover:bg-sand/70"
+            className="grid size-11 place-items-center rounded-full text-xl text-ink/80 hover:bg-sand/70"
           >
             ✕
           </button>

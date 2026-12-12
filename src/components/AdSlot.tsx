@@ -13,7 +13,7 @@ export function AdSlot({ id }: { id: keyof typeof MIN_HEIGHT }) {
 
   return (
     <aside aria-label="Advertisement" data-ad-slot={id} className={`glass flex flex-col rounded-2xl p-2 ${MIN_HEIGHT[id]}`}>
-      <span className="text-center text-[10px] tracking-wide text-ink/50 uppercase">Advertisement</span>
+      <span className="text-center text-[10px] tracking-wide text-ink/75 uppercase">Advertisement</span>
       {/* TODO: ad network code for this slot goes here (none yet; do not add scripts without a decision). */}
     </aside>
   )

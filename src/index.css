@@ -5,6 +5,8 @@
   --color-sand-dark: #e2c99a;
   --color-sea: #7cc6de;
   --color-sea-deep: #4fa3c4;
+  /* Darker blue for buttons with white text (white on sea-deep is only 2.9:1; this is 5.2:1) */
+  --color-sea-ink: #25758f;
   --color-foam: #ffffff;
   --color-rock: #9aa5b1;
   --color-castle: #e8836b;
@@ -101,6 +103,11 @@
   body {
     /* Fallback while the backdrop paints */
     @apply bg-[#dff1f6] font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid #1a566b;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #fff;
   }
   button {
     @apply cursor-pointer disabled:cursor-default;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArchiveView } from './components/ArchiveView'
 import { Backdrop } from './components/Backdrop'
+import { Footer } from './components/Footer'
 import { GameScreen } from './components/GameScreen'
 import { Header } from './components/Header'
 import { HowToPlay } from './components/HowToPlay'
@@ -90,7 +91,6 @@ export default function App() {
 
   const puzzleNo = puzzleNumber(date)
   const openPass = (tab: PassTab) => setPassOpen({ tab })
-  const linkBtn = 'h-11 px-2 text-xs font-bold text-ink/70 underline'
 
   return (
     <>
@@ -114,16 +114,7 @@ export default function App() {
           {view === 'practice' && <PracticeView onOpenPass={openPass} />}
           {view === 'archive' && <ArchiveView today={date} onOpenPass={openPass} />}
 
-          {!hasPass && (
-            <footer className="flex justify-center">
-              <button type="button" onClick={() => openPass('get')} className={linkBtn}>
-                Unlimited Pass
-              </button>
-              <button type="button" onClick={() => openPass('key')} className={linkBtn}>
-                Restore Pass
-              </button>
-            </footer>
-          )}
+          <Footer hasPass={hasPass} onOpenPass={openPass} />
         </div>
       </main>
 

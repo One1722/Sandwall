@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { activateLicense, clearLicense } from '../lib/license'
+import { clearMemoryFallback } from './storage'
 import { canOpenArchive, canPlayPractice, consumePractice, hasPass, shouldShowAds } from './entitlements'
 
 beforeEach(() => {
   const data = new Map<string, string>()
+  clearMemoryFallback()
   vi.stubGlobal('localStorage', {
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => void data.set(k, v),

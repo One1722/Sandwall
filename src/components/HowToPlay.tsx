@@ -44,7 +44,7 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
       <button
         type="button"
         onClick={onClose}
-        className="h-12 w-full rounded-2xl bg-sea-deep text-base font-extrabold text-white shadow-[0_3px_0_#3a86a3]"
+        className="h-12 w-full rounded-2xl bg-sea-ink text-base font-extrabold text-white shadow-[0_3px_0_#1a566b]"
       >
         Got it
       </button>

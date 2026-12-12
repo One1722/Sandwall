@@ -5,11 +5,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#7cc6de" />
-    <meta name="description" content="Sandwall: a daily beach puzzle. Build a wall of sandbags before the tide comes in." />
-    <title>Sandwall</title>
+    <title>Sandwall — a daily tide puzzle</title>
+    <meta name="description" content="Sandwall: a daily beach puzzle. Build a wall of sandbags to save the castle and shells before the tide comes in." />
+    <!-- The site URL placeholder below is filled at build time from CONFIG.SITE_URL (src/config.ts); see vite.config.ts. -->
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sandwall" />
+    <meta property="og:title" content="Sandwall — a daily tide puzzle" />
+    <meta property="og:description" content="Build a wall of sandbags before the tide comes in. A new puzzle every day." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A sandbag wall protecting a sandcastle from the sea" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sandwall — a daily tide puzzle" />
+    <meta name="twitter:description" content="Build a wall of sandbags before the tide comes in. A new puzzle every day." />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Sandwall needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

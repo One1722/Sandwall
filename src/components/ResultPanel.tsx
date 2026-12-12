@@ -45,7 +45,7 @@ export function ResultPanel({ attempts, practice, puzzleNo, onStats, bestLabel =
 
       {!over ? (
         <>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/80">
             {practice ? 'Practice: try as many times as you like.' : `Attempt ${attempts.length} of ${MAX_ATTEMPTS} used`}
           </p>
           <button type="button" onClick={onRebuild} className={secondary}>
@@ -58,7 +58,7 @@ export function ResultPanel({ attempts, practice, puzzleNo, onStats, bestLabel =
             {bestLabel}: {attemptScore(best) < 0 ? 'washed away' : `castle saved, ${best.shells}/${SHELL_COUNT} shells`}
           </p>
           {revealed ? (
-            <p className="text-sm text-ink/70">A perfect wall needs {budget} bags: see the dashed outlines.</p>
+            <p className="text-sm text-ink/80">A perfect wall needs {budget} bags: see the dashed outlines.</p>
           ) : (
             <button type="button" onClick={onReveal} className={secondary}>
               Reveal a perfect wall

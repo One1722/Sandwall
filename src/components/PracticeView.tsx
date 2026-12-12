@@ -16,7 +16,7 @@ function randomSeed() {
 }
 
 const primary =
-  'h-12 w-full rounded-2xl bg-sea-deep text-base font-extrabold text-white shadow-[0_3px_0_#3a86a3] active:translate-y-0.5'
+  'h-12 w-full rounded-2xl bg-sea-ink text-base font-extrabold text-white shadow-[0_3px_0_#1a566b] active:translate-y-0.5'
 
 function PracticeBadge() {
   return (
@@ -68,7 +68,7 @@ export function PracticeView({ onOpenPass }: { onOpenPass: (tab: PassTab) => voi
         <button type="button" onClick={() => onOpenPass('get')} className={primary}>
           Get the Unlimited Pass
         </button>
-        <button type="button" onClick={() => onOpenPass('key')} className="h-11 text-sm font-bold text-ink/70 underline">
+        <button type="button" onClick={() => onOpenPass('key')} className="h-11 text-sm font-bold text-ink/80 underline">
           I already have a key
         </button>
       </div>

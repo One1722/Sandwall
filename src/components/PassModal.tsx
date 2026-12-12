@@ -22,7 +22,7 @@ const PERKS = [
 ]
 
 const primary =
-  'grid h-12 w-full place-items-center rounded-2xl bg-sea-deep text-base font-extrabold text-white shadow-[0_3px_0_#3a86a3] active:translate-y-0.5'
+  'grid h-12 w-full place-items-center rounded-2xl bg-sea-ink text-base font-extrabold text-white shadow-[0_3px_0_#1a566b] active:translate-y-0.5'
 
 function GetTab({ onHaveKey }: { onHaveKey: () => void }) {
   const link = 'underline'
@@ -52,7 +52,7 @@ function GetTab({ onHaveKey }: { onHaveKey: () => void }) {
       <button type="button" onClick={onHaveKey} className="h-11 text-sm font-bold text-ink/80 underline">
         I already have a license key
       </button>
-      <p className="text-center text-xs text-ink/70">
+      <p className="text-center text-xs text-ink/80">
         <a href="/terms.html" target="_blank" rel="noopener" className={link}>Terms</a>
         {' · '}
         <a href="/privacy.html" target="_blank" rel="noopener" className={link}>Privacy</a>
@@ -88,7 +88,7 @@ function KeyTab({ notice }: { notice?: string }) {
         <button
           type="button"
           onClick={() => confirm('Remove the Unlimited Pass from this device? You can restore it later with your key.') && clearLicense()}
-          className="h-11 text-sm font-bold text-ink/70 underline"
+          className="h-11 text-sm font-bold text-ink/80 underline"
         >
           Remove from this device
         </button>
@@ -114,7 +114,7 @@ function KeyTab({ notice }: { notice?: string }) {
           placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
           aria-invalid={error ? true : undefined}
           aria-describedby="key-help key-error"
-          className="h-12 rounded-xl border-2 border-sand-dark bg-white px-3 font-mono text-sm uppercase placeholder:text-ink/30"
+          className="h-12 rounded-xl border-2 border-sand-dark bg-white px-3 font-mono text-sm uppercase placeholder:text-ink/70"
         />
       </label>
       <p id="key-error" role="alert" className="min-h-5 text-sm font-bold text-castle">
@@ -123,7 +123,7 @@ function KeyTab({ notice }: { notice?: string }) {
       <button type="submit" disabled={busy} className={`${primary} disabled:opacity-60`}>
         {busy ? 'Checking…' : 'Activate'}
       </button>
-      <p id="key-help" className="text-center text-sm text-ink/70">
+      <p id="key-help" className="text-center text-sm text-ink/80">
         Your key is in your purchase email. Use it to restore the pass on any device.
       </p>
     </form>
@@ -147,7 +147,7 @@ export function PassModal({ tab: initialTab, notice, onClose }: Props) {
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`h-11 rounded-xl font-extrabold ${tab === t.id ? 'bg-white shadow' : 'text-ink/70'}`}
+            className={`h-11 rounded-xl font-extrabold ${tab === t.id ? 'bg-white shadow' : 'text-ink/80'}`}
           >
             {t.label}
           </button>

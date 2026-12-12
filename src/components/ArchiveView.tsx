@@ -41,7 +41,7 @@ function ArchiveList({ today, onPick }: { today: string; onPick: (date: string) 
     <>
       <section className="glass flex flex-col gap-2 rounded-2xl p-3">
         <h2 className="px-1 text-lg font-extrabold">Archive</h2>
-        {!hasPass && <p className="px-1 text-sm text-ink/70">Play every past puzzle with the Unlimited Pass.</p>}
+        {!hasPass && <p className="px-1 text-sm text-ink/80">Play every past puzzle with the Unlimited Pass.</p>}
         {rows.length === 0 ? (
           <p className="rounded-xl bg-sand/50 p-3 text-center text-sm">No past puzzles yet. Check back tomorrow!</p>
         ) : (
@@ -49,7 +49,7 @@ function ArchiveList({ today, onPick }: { today: string; onPick: (date: string) 
             {rows.map(({ date, score }, i) => (
               <li key={date}>
                 {(i === 0 || date.slice(0, 4) !== rows[i - 1].date.slice(0, 4)) && (
-                  <h3 className="px-1 pt-1 pb-0.5 text-xs font-extrabold text-ink/60">{date.slice(0, 4)}</h3>
+                  <h3 className="px-1 pt-1 pb-0.5 text-xs font-extrabold text-ink/80">{date.slice(0, 4)}</h3>
                 )}
                 <button
                   type="button"
@@ -59,7 +59,7 @@ function ArchiveList({ today, onPick }: { today: string; onPick: (date: string) 
                   <span>{label(date)}</span>
                   <span className="flex items-center gap-2">
                     {score !== null && <span aria-label={score < 0 ? 'washed away' : `castle saved, ${score} shells`}>{scoreEmoji(score)}</span>}
-                    {!hasPass && <LockIcon className="size-5 text-ink/60" aria-label="Locked" role="img" />}
+                    {!hasPass && <LockIcon className="size-5 text-ink/80" aria-label="Locked" role="img" />}
                   </span>
                 </button>
               </li>

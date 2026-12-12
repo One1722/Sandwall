@@ -1,0 +1,30 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
+# Note: when several rules match a URL, Cloudflare merges them, so Cache-Control is kept out of /*.
+#
+# CSP changes for later:
+#  - Ads (e.g. AdSense): add the network's script/frame/img/connect hosts to script-src, frame-src, img-src and
+#    connect-src (AdSense needs https://pagead2.googlesyndication.com, https://*.googlesyndication.com,
+#    https://*.doubleclick.net and https://tpc.googlesyndication.com), and add a frame-src directive. Also do
+#    the CMP / consent setup, and update privacy.html. Keep pass holders ad-free (see README).
+#  - Cloudflare Web Analytics: script-src += https://static.cloudflareinsights.com and
+#    connect-src += https://cloudflareinsights.com (if you use the Pages one-click toggle, Cloudflare injects the
+#    beacon itself, but the CSP must still allow these). Update privacy.html too.
+#  - A Lemon Squeezy overlay checkout (not used; we link out) would need https://app.lemonsqueezy.com in
+#    script-src / frame-src.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Hashed build output never changes, so cache it for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML must always revalidate so new deploys show up.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

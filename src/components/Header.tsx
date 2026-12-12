@@ -9,7 +9,7 @@ function IconButton({ label, pressed, onClick, children }: { label: string; pres
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full text-ink/70 transition-colors hover:bg-sand/70 active:bg-sand"
+      className="grid size-11 place-items-center rounded-full text-ink/80 transition-colors hover:bg-sand/70 active:bg-sand"
     >
       {children}
     </button>
@@ -33,7 +33,7 @@ export function Header({ badge, pass, onPass, muted, onHelp, onStats, onToggleMu
       <div className="flex flex-col items-start">
         <div className="flex items-baseline gap-2">
           <h1 className="text-2xl font-extrabold tracking-tight">{CONFIG.GAME_NAME}</h1>
-          <span className="rounded-full bg-sand px-2 py-0.5 text-sm font-bold text-ink/70">{badge}</span>
+          <span className="rounded-full bg-sand px-2 py-0.5 text-sm font-bold text-ink/80">{badge}</span>
         </div>
         {pass && (
           <button

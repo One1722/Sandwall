@@ -23,13 +23,20 @@ interface Props {
   ghost: boolean
   /** Unlimited Pass supporter perk. */
   goldFlag?: boolean
+  /** After a result, castle/shell get a non-colour cue: water wave or dry tick. */
+  status?: 'flooded' | 'dry'
+  /** Roving tabindex: only one tile is in the tab order. */
+  tabIndex: number
+  buttonRef: (el: HTMLButtonElement | null) => void
+  onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => void
+  onFocus: () => void
   onClick?: () => void
 }
 
 const icon = 'size-[72%] drop-shadow-[0_1px_0_rgb(0_0_0/0.12)]'
 const after = (ms: number) => ({ animationDelay: `${ms}ms` })
 
-export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shimmerMs, ghost, goldFlag, onClick }: Props) {
+export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shimmerMs, ghost, goldFlag, status, tabIndex, buttonRef, onKeyDown, onFocus, onClick }: Props) {
   const colour =
     type === 'sea' ? 'bg-sea-deep' : type === 'rock' ? 'bg-rock' : flooded ? 'bg-sea shadow-tile-wet' : 'bg-sand'
 
@@ -37,17 +44,22 @@ export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shi
     <button
       type="button"
       aria-label={label}
-      disabled={!onClick}
+      ref={buttonRef}
+      tabIndex={tabIndex}
+      aria-disabled={!onClick}
+      onKeyDown={onKeyDown}
+      onFocus={onFocus}
       onClick={onClick}
       style={{ transitionDelay: `${flooded ? delayMs : 0}ms` }}
       className={`relative grid aspect-square min-h-11 place-items-center rounded-lg shadow-tile
-        transition-[background-color,box-shadow,transform] duration-500 enabled:active:scale-95
+        transition-[background-color,box-shadow,transform] duration-500 not-aria-disabled:active:scale-95
         ${colour} ${ghost ? 'outline-2 -outline-offset-3 outline-dashed outline-ink' : ''}`}
     >
       {type === 'sea' && <WaveIcon className="size-full motion-safe:animate-shimmer" style={after(shimmerMs)} />}
       {foam && flooded && (
         <span aria-hidden="true" className="absolute inset-0 animate-foam rounded-lg ring-4 ring-white/90" style={after(delayMs)} />
       )}
+      {type === 'sand' && flooded && <WaveIcon className="size-full" />}
       {type === 'rock' && <RockIcon className={icon} />}
       {type === 'castle' && (
         <CastleIcon
@@ -69,6 +81,14 @@ export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shi
             />
           )}
         </>
+      )}
+      {status && (
+        <span
+          aria-hidden="true"
+          className={`absolute -right-0.5 -bottom-0.5 grid size-4 place-items-center rounded-full text-[11px] leading-none font-extrabold ring-1 ring-ink/40 ${status === 'dry' ? 'bg-white text-ink' : 'bg-sea-ink text-white'}`}
+        >
+          {status === 'dry' ? '✓' : '≈'}
+        </span>
       )}
       {hasBag && <SandbagIcon className={`${icon} animate-bag-drop`} />}
     </button>

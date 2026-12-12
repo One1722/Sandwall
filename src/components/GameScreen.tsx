@@ -44,22 +44,42 @@ export function GameScreen({ game, top, bottom, puzzleNo, onStats, bestLabel }: 
     dispatch({ type: 'toggle', index })
   }
 
+  const last = attempts[attempts.length - 1]
+  const release = () => dispatch({ type: 'release' })
+
+  // Spoken result for screen readers (a persistent region, so changes are announced).
+  const announcement =
+    (phase === 'result' || phase === 'done') && last
+      ? last.saved
+        ? `Castle saved with ${last.shells} ${last.shells === 1 ? 'shell' : 'shells'}`
+        : 'Castle washed away'
+      : ''
+
   // While the water is still rising, don't spoil the outcome in the attempt dots.
   const seenAttempts = phase === 'flooding' ? attempts.slice(0, -1) : attempts
-  const last = attempts[attempts.length - 1]
 
   return (
     <>
       {celebrate && last && isPerfect(last) && phase !== 'flooding' && <Bubbles key={attempts.length} />}
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
       {top}
-      <Board state={state} flood={flood} celebrate={celebrate} goldFlag={hasPass} onTap={onTap} />
+      <Board
+        state={state}
+        flood={flood}
+        celebrate={celebrate}
+        goldFlag={hasPass}
+        onTap={onTap}
+        onRelease={release}
+      />
 
       <div className="glass flex flex-col gap-3 rounded-2xl p-3">
         <BagCounter used={bags.length} budget={puzzle.budget} shakeKey={shakeKey} />
         {!practice && <AttemptDots attempts={seenAttempts} />}
 
         {(phase === 'building' || phase === 'flooding') && (
-          <TideButton flooding={phase === 'flooding'} onClick={() => dispatch({ type: 'release' })} />
+          <TideButton flooding={phase === 'flooding'} onClick={release} />
         )}
         {(phase === 'result' || phase === 'done') && (
           <ResultPanel

@@ -28,7 +28,7 @@ function Countdown() {
 const Stat = ({ value, label }: { value: string | number; label: string }) => (
   <div className="text-center">
     <div className="text-2xl font-extrabold">{value}</div>
-    <div className="text-xs leading-tight text-ink/70">{label}</div>
+    <div className="text-xs leading-tight text-ink/80">{label}</div>
   </div>
 )
 
@@ -59,7 +59,7 @@ export function StatsModal({ date, puzzleNo, attempts, over, onClose }: Props) {
               <span className="w-14 text-right font-bold">{LABELS[i]}</span>
               <div className="flex-1">
                 <div
-                  className={`rounded px-2 py-0.5 text-right font-bold ${i === todayBucket ? 'bg-sea-deep text-white' : 'bg-sand-dark'}`}
+                  className={`rounded px-2 py-0.5 text-right font-bold ${i === todayBucket ? 'bg-sea-ink text-white' : 'bg-sand-dark'}`}
                   style={{ width: `${Math.max(8, (n / max) * 100)}%` }}
                 >
                   {n}
@@ -72,17 +72,17 @@ export function StatsModal({ date, puzzleNo, attempts, over, onClose }: Props) {
 
       <div className="flex items-center justify-between gap-3 rounded-xl bg-sand/50 p-3">
         <div>
-          <div className="text-xs text-ink/70">Next puzzle in</div>
+          <div className="text-xs text-ink/80">Next puzzle in</div>
           <Countdown />
         </div>
         {over && (
           <ShareButton
             text={buildShareText(puzzleNo, attempts)}
-            className="h-11 rounded-2xl bg-sea-deep px-5 font-extrabold text-white shadow-[0_3px_0_#3a86a3] active:translate-y-0.5"
+            className="h-11 rounded-2xl bg-sea-ink px-5 font-extrabold text-white shadow-[0_3px_0_#1a566b] active:translate-y-0.5"
           />
         )}
       </div>
-      {!over && <p className="text-center text-sm text-ink/70">Finish today's puzzle ({SHELL_COUNT} shells to find!) to share your result.</p>}
+      {!over && <p className="text-center text-sm text-ink/80">Finish today's puzzle ({SHELL_COUNT} shells to find!) to share your result.</p>}
     </Modal>
   )
 }
