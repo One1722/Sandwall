@@ -9,23 +9,18 @@ npm run build   # typecheck + production build into dist/
 npm run lint    # oxlint
 ```
 
-## Tiers
+## Free launch, Unlimited Pass later
 
-- **Free:** today's daily (3 attempts) and one practice board per local day.
-- **Unlimited Pass** (one-time purchase): unlimited practice boards, the full archive of past dailies, ad-free forever, and a gold castle flag.
+Sandwall launches **free**: today's daily (3 attempts) and one practice board per local day. The **Unlimited Pass** (unlimited practice, the full archive of past dailies, ad-free play and a gold castle flag) is built into the game but switched off until a payment provider is chosen. The Terms and Privacy pages already say it is not yet available for purchase.
 
-## Lemon Squeezy setup
+While `CONFIG.CHECKOUT_URL` is empty, the Pass button reads "Coming soon" and is disabled. When monetization is picked up later:
 
-1. Create a store, then a product named **Sandwall Unlimited Pass** with a **single payment** price (match `CONFIG.PASS_PRICE_LABEL`).
-2. Enable **license keys** on the product: activation limit **5**, **no expiry**.
-3. Set the confirmation redirect URL to `{SITE_URL}/?purchased=1` (`SITE_URL` from `src/config.ts`). The game then opens the "Enter key" tab with a thank-you note and removes the query parameter.
-4. Copy the product's checkout link into `CONFIG.CHECKOUT_URL` in `src/config.ts`. While it is empty the Pass button reads "Coming soon" and is disabled.
-5. Set the store's refund policy to match the Terms page (`/terms.html`).
-6. Test the whole flow with Lemon Squeezy **test mode** (test-mode keys are UUIDs too, so they pass the format check).
+1. Choose a payment provider (ideally a Merchant of Record) and create a one-time-payment product that issues license keys.
+2. Point its confirmation redirect at `{SITE_URL}/?purchased=1`; the game then opens the "Enter key" tab and removes the query parameter.
+3. Put the checkout link in `CONFIG.CHECKOUT_URL` and set `PASS_PRICE_LABEL`.
+4. Update `public/terms.html` and `public/privacy.html` with the real payment, refund and data-processing details before launch.
 
-### How keys are checked
-
-`CONFIG.LICENSE_MODE = 'local'` (default) only checks that the key is UUID-shaped, because Lemon Squeezy keys are random and cannot be verified offline. To verify for real, add the Cloudflare Pages Function described in `src/lib/license.ts` (`functions/api/verify-license.ts`, calling the Lemon Squeezy License API validate endpoint) and set `LICENSE_MODE` to `'remote'`.
+Until a server-side check exists, keys are only format-checked (`CONFIG.LICENSE_MODE = 'local'`); see "Future TODO: license hardening".
 
 ## Local development
 
@@ -51,16 +46,14 @@ npm run preview   # serve dist/ locally (_headers only applies on Cloudflare)
 1. Pages project > **Custom domains** > **Set up a custom domain**, enter the domain (e.g. `sandwall.example`).
 2. If the domain's DNS is on Cloudflare, accept the CNAME it proposes; otherwise add a CNAME to `<project>.pages.dev` at your DNS host (apex domains need Cloudflare DNS or CNAME flattening).
 3. Wait for the certificate to become active, then set `CONFIG.SITE_URL` to the final URL and redeploy (it feeds the canonical and Open Graph tags).
-4. Update the Lemon Squeezy confirmation redirect (`{SITE_URL}/?purchased=1`).
 
 ## Pre-launch checklist
 
-- [ ] `src/config.ts`: set `LAUNCH_DATE` (puzzle #1), `SITE_URL`, `CHECKOUT_URL`, `CONTACT_EMAIL`, `PASS_PRICE_LABEL`.
-- [ ] `public/privacy.html` and `public/terms.html`: replace `[YOUR NAME]`, `[CONTACT EMAIL]`, `[COUNTRY/STATE]`, `[EFFECTIVE DATE]`, `[REFUND WINDOW]` (search for `[`), and have them reviewed (they are templates, not legal advice).
-- [ ] Export `public/og-image.svg` to `public/og-image.png` (1200x630) and commit it.
+- [x] `src/config.ts`: `LAUNCH_DATE`, `CONTACT_EMAIL`, `CHECKOUT_URL = ''`, `ADS_ENABLED = false`.
+- [x] `public/privacy.html` and `public/terms.html` filled in (not legal advice; have them reviewed).
+- [x] `public/og-image.png` (1200x630) committed.
+- [ ] After the custom domain is live, set `CONFIG.SITE_URL` and redeploy.
 - [ ] Trademark-search the name "Sandwall" in your markets.
-- [ ] Lemon Squeezy: store in **live mode**, product published, refund policy matches the Terms.
-- [ ] Do a real test purchase, activate the key, then refund it.
 - [ ] Lighthouse (mobile) >= 90 for Performance, Accessibility, Best Practices and SEO.
 
 ## Future TODO: ads
@@ -75,4 +68,4 @@ Ads are off (`ADS_ENABLED = false`, no scripts). Before turning them on:
 
 ## Future TODO: license hardening
 
-Add `functions/api/verify-license.ts` (a Pages Function calling the Lemon Squeezy License API) and set `CONFIG.LICENSE_MODE = 'remote'`. The CSP already allows it (`connect-src 'self'`). See `src/lib/license.ts`.
+Before selling the Pass, add `functions/api/verify-license.ts` (a Pages Function that asks the payment provider's license API whether a key is valid) and set `CONFIG.LICENSE_MODE = 'remote'`. The CSP already allows it (`connect-src 'self'`). See `src/lib/license.ts`.
