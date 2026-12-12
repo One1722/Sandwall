@@ -6,5 +6,5 @@ export const CONFIG = {
   LICENSE_MODE: 'local' as 'local' | 'remote',
   ADS_ENABLED: false,
   PASS_PRICE_LABEL: '$4.99',
-  CONTACT_EMAIL: 'hello@example.com',
+  CONTACT_EMAIL: 'playsandwall@gmail.com',
 };
