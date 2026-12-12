@@ -33,19 +33,29 @@ npm run build     # typecheck + production build into dist/
 npm run preview   # serve dist/ locally (_headers only applies on Cloudflare)
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers Static Assets)
+
+Sandwall is deployed as static assets on Cloudflare Workers, configured by `wrangler.jsonc` (worker name `sandwall`, assets served from `./dist`, `not_found_handling: "404-page"` so `public/404.html` is used). The live URL is `CONFIG.SITE_URL` (`https://sandwall.playsandwall.workers.dev`).
+
+**Git-connected deploys (recommended):**
 
 1. Push the repo to GitHub.
-2. Cloudflare dashboard > **Workers & Pages** > **Create** > **Pages** > **Connect to Git**, pick the repo.
-3. Framework preset **Vite**, build command `npm run build`, build output directory `dist`.
-4. Under **Environment variables** add `NODE_VERSION` = the current Node LTS major (e.g. `24`; check nodejs.org/en/about/previous-releases).
-5. Save and deploy. `public/_headers` (security headers, caching) and `public/404.html` are picked up automatically.
+2. Cloudflare dashboard > **Workers & Pages** > **Create** > **Import a repository**, pick the repo. The project name must match `name` in `wrangler.jsonc` (`sandwall`).
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. Under **Variables** (build) add `NODE_VERSION` = the current Node LTS major (e.g. `24`; check nodejs.org/en/about/previous-releases).
+5. Save and deploy. Every push to `master` rebuilds and deploys. `public/_headers` (security headers, caching) and `public/404.html` are copied into `dist/` and picked up automatically.
+
+**Manual deploy from your machine:**
+
+```
+npm run build
+npx wrangler deploy
+```
 
 ### Custom domain
 
-1. Pages project > **Custom domains** > **Set up a custom domain**, enter the domain (e.g. `sandwall.example`).
-2. If the domain's DNS is on Cloudflare, accept the CNAME it proposes; otherwise add a CNAME to `<project>.pages.dev` at your DNS host (apex domains need Cloudflare DNS or CNAME flattening).
-3. Wait for the certificate to become active, then set `CONFIG.SITE_URL` to the final URL and redeploy (it feeds the canonical and Open Graph tags).
+1. Worker > **Settings** > **Domains & Routes** > **Add** > **Custom domain**, enter the domain (e.g. `sandwall.example`). The domain's DNS must be on Cloudflare; the DNS record and certificate are created for you.
+2. Wait for the certificate to become active, then set `CONFIG.SITE_URL` to the final URL and redeploy (it feeds the canonical and Open Graph tags and the share text).
 
 ## Pre-launch checklist
 
