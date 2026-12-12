@@ -63,3 +63,8 @@ export function floodDelay(dist: number, maxDist: number): number {
 export function floodDuration(maxDist: number): number {
   return maxDist < 1 ? WAVE_GAP_MS : floodDelay(maxDist, maxDist) + SETTLE_MS
 }
+
+/** Result celebration: each dry shell pops in turn, then the castle bounces. Shared by visuals and sound. */
+export const SHELL_STEP_MS = 200
+export const shellPopDelay = (k: number) => k * SHELL_STEP_MS
+export const castlePopDelay = (dryShells: number) => dryShells * SHELL_STEP_MS + 150

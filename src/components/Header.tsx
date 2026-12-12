@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react'
 import { CONFIG } from '../config'
-import { HelpIcon, SoundIcon, StatsIcon } from './icons'
+import { HelpIcon, MutedIcon, SoundIcon, StatsIcon } from './icons'
 
-// Placeholder buttons: they get wired up later.
-function IconButton({ label, children }: { label: string; children: ReactNode }) {
+function IconButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
       aria-label={label}
+      aria-pressed={pressed}
+      onClick={onClick}
       className="grid size-11 place-items-center rounded-full text-ink/70 transition-colors hover:bg-sand/70 active:bg-sand"
     >
       {children}
@@ -15,7 +16,15 @@ function IconButton({ label, children }: { label: string; children: ReactNode })
   )
 }
 
-export function Header({ puzzleNo }: { puzzleNo: number }) {
+interface Props {
+  puzzleNo: number
+  muted: boolean
+  onHelp: () => void
+  onStats: () => void
+  onToggleMute: () => void
+}
+
+export function Header({ puzzleNo, muted, onHelp, onStats, onToggleMute }: Props) {
   return (
     <header className="glass flex items-center justify-between rounded-2xl py-0.5 pr-1 pl-4">
       <div className="flex items-baseline gap-2">
@@ -23,14 +32,14 @@ export function Header({ puzzleNo }: { puzzleNo: number }) {
         <span className="rounded-full bg-sand px-2 py-0.5 text-sm font-bold text-ink/70">#{puzzleNo}</span>
       </div>
       <div className="flex">
-        <IconButton label="How to play">
+        <IconButton label="How to play" onClick={onHelp}>
           <HelpIcon className="size-6" />
         </IconButton>
-        <IconButton label="Statistics">
+        <IconButton label="Statistics" onClick={onStats}>
           <StatsIcon className="size-6" />
         </IconButton>
-        <IconButton label="Sound">
-          <SoundIcon className="size-6" />
+        <IconButton label="Mute sound" pressed={muted} onClick={onToggleMute}>
+          {muted ? <MutedIcon className="size-6" /> : <SoundIcon className="size-6" />}
         </IconButton>
       </div>
     </header>

@@ -1,12 +1,16 @@
+import { buildShareText } from '../game/share'
+import { ShareButton } from './ShareButton'
 import { MAX_ATTEMPTS, SHELL_COUNT, attemptScore, bestAttempt, isPerfect, type AttemptResult } from '../game/attempts'
 
 interface Props {
   attempts: readonly AttemptResult[]
+  puzzleNo: number
   over: boolean
   revealed: boolean
   budget: number
   onRebuild: () => void
   onReveal: () => void
+  onStats: () => void
 }
 
 function headline(a: AttemptResult): string {
@@ -23,7 +27,7 @@ function detail(a: AttemptResult): string {
 
 const secondary = 'h-12 w-full rounded-2xl bg-sand text-base font-bold shadow-[0_3px_0_#e2c99a] transition-transform active:translate-y-0.5'
 
-export function ResultPanel({ attempts, over, revealed, budget, onRebuild, onReveal }: Props) {
+export function ResultPanel({ attempts, puzzleNo, over, revealed, budget, onRebuild, onReveal, onStats }: Props) {
   const last = attempts[attempts.length - 1]
   const best = bestAttempt(attempts)
   if (!last || !best) return null
@@ -54,6 +58,12 @@ export function ResultPanel({ attempts, over, revealed, budget, onRebuild, onRev
               Reveal a perfect wall
             </button>
           )}
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={onStats} className={secondary}>
+              Stats
+            </button>
+            <ShareButton text={buildShareText(puzzleNo, attempts)} className={secondary} />
+          </div>
         </>
       )}
     </section>

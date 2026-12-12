@@ -31,3 +31,14 @@ export const puzzleNumber = (date: string, launch: string = CONFIG.LAUNCH_DATE) 
 export const dailySeed = (date: string) => `sandwall-${date}`
 
 export const getDailyPuzzle = (date: string): Puzzle => generatePuzzle(dailySeed(date))
+
+/** Milliseconds until the next local midnight. */
+export function msUntilMidnight(now: Date = new Date()): number {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime()
+}
+
+/** HH:MM:SS */
+export function formatCountdown(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(pad).join(':')
+}

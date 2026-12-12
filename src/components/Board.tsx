@@ -1,17 +1,21 @@
-import { COLS, colOf, rowOf } from '../game/board'
-import { floodDelay, type FloodResult } from '../game/flood'
+import { COLS, colOf, indicesOf, rowOf } from '../game/board'
+import { castlePopDelay, floodDelay, shellPopDelay, type FloodResult } from '../game/flood'
 import { ghostCells, type GameState } from '../state/gameReducer'
-import { Tile } from './Tile'
+import { Tile, type Outcome } from './Tile'
 
 interface Props {
   state: GameState
   flood: FloodResult | null
+  /** The player just watched a result: pop the dry shells and bounce the castle. */
+  celebrate: boolean
   onTap: (index: number) => void
 }
 
-export function Board({ state, flood, onTap }: Props) {
+export function Board({ state, flood, celebrate, onTap }: Props) {
   const { puzzle, bags, phase } = state
   const ghosts = ghostCells(state)
+  const dryShells =
+    celebrate && flood && !flood.castleFlooded ? indicesOf(puzzle.tiles, 'shell').filter((i) => flood.dist[i] < 0) : []
 
   return (
     <div
@@ -26,6 +30,11 @@ export function Board({ state, flood, onTap }: Props) {
         const bagged = bags.includes(i)
         const tappable = phase === 'building' && type === 'sand'
         const name = type === 'sand' && bagged ? 'sand with sandbag' : type
+        let outcome: Outcome | undefined
+        if (dryShells.includes(i)) outcome = { kind: 'shell', delayMs: shellPopDelay(dryShells.indexOf(i)) }
+        else if (type === 'castle' && flood && celebrate && !flood.castleFlooded) {
+          outcome = { kind: 'castle', delayMs: castlePopDelay(dryShells.length) }
+        }
         return (
           <Tile
             key={i}
@@ -34,6 +43,9 @@ export function Board({ state, flood, onTap }: Props) {
             hasBag={bagged}
             flooded={flooded}
             delayMs={flooded && flood ? floodDelay(dist, flood.maxDist) : 0}
+            foam={phase === 'flooding'}
+            outcome={outcome}
+            shimmerMs={(i % COLS) * 450}
             ghost={ghosts.includes(i)}
             onClick={tappable ? () => onTap(i) : undefined}
           />

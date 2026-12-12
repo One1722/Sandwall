@@ -2,6 +2,7 @@ import { useEffect, useMemo, useReducer } from 'react'
 import { localDateString } from '../game/daily'
 import { flood, floodDuration } from '../game/flood'
 import { initGame, reducer, saveDaily } from './gameReducer'
+import { recordDaily } from './stats'
 
 export function useGame() {
   const [state, dispatch] = useReducer(reducer, undefined, () => initGame(localDateString()))
@@ -9,6 +10,11 @@ export function useGame() {
 
   // Persist after every change so a refresh restores exactly this state.
   useEffect(() => saveDaily(state), [state])
+
+  // Count the daily in the stats once it is over (also covers a refresh mid-flood on the last attempt).
+  useEffect(() => {
+    if (phase === 'done') recordDaily(state.date, state.attempts)
+  }, [phase, state.date, state.attempts])
 
   // Water map for the board: shown while flooding and after the result.
   const floodResult = useMemo(

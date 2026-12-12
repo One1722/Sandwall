@@ -115,3 +115,20 @@ export function SoundIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function MutedIcon(props: IconProps) {
+  return (
+    <svg {...outline} {...props}>
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" />
+    </svg>
+  )
+}
+
+/** Four-point sparkle for saved shells. */
+export function SparkleIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M16 2c1.2 7.2 3.8 11.2 14 14-10.2 2.8-12.8 6.8-14 14-1.2-7.2-3.8-11.2-14-14C12.2 13.2 14.8 9.2 16 2z" className="fill-gold stroke-white" strokeWidth="1.5" />
+    </svg>
+  )
+}
