@@ -14,3 +14,6 @@ export function buildShareText(puzzleNo: number, attempts: readonly AttemptResul
     CONFIG.SITE_URL.replace(/^https?:\/\//, ''),
   ].join('\n')
 }
+
+/** One-glance summary of a best score (-1 washed, 0..3 shells) for lists. */
+export const scoreEmoji = (score: number): string => (score < 0 ? '🌊' : '🏰' + '🐚'.repeat(score))

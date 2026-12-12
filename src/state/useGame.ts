@@ -1,20 +1,22 @@
 import { useEffect, useMemo, useReducer } from 'react'
 import { localDateString } from '../game/daily'
 import { flood, floodDuration } from '../game/flood'
-import { initGame, reducer, saveDaily } from './gameReducer'
+import { initGame, reducer, saveGame, type GameState } from './gameReducer'
 import { recordDaily } from './stats'
 
-export function useGame() {
-  const [state, dispatch] = useReducer(reducer, undefined, () => initGame(localDateString()))
-  const { puzzle, bags, phase } = state
+/** `init` builds the starting state: the daily, an archive date, or a practice board. */
+export function useGame(init: () => GameState) {
+  const [state, dispatch] = useReducer(reducer, undefined, init)
+  const { puzzle, bags, phase, mode } = state
 
   // Persist after every change so a refresh restores exactly this state.
-  useEffect(() => saveDaily(state), [state])
+  useEffect(() => saveGame(state), [state])
 
   // Count the daily in the stats once it is over (also covers a refresh mid-flood on the last attempt).
+  // Archive and practice games never touch the stats or streak.
   useEffect(() => {
-    if (phase === 'done') recordDaily(state.date, state.attempts)
-  }, [phase, state.date, state.attempts])
+    if (mode === 'daily' && phase === 'done') recordDaily(state.date, state.attempts)
+  }, [mode, phase, state.date, state.attempts])
 
   // Water map for the board: shown while flooding and after the result.
   const floodResult = useMemo(
@@ -32,6 +34,7 @@ export function useGame() {
 
   // If the tab stays open past midnight, switch to the new day's puzzle when the player returns.
   useEffect(() => {
+    if (mode !== 'daily') return
     const checkDate = () => {
       const today = localDateString()
       if (document.visibilityState === 'visible' && today !== state.date) {
@@ -44,7 +47,7 @@ export function useGame() {
       document.removeEventListener('visibilitychange', checkDate)
       window.removeEventListener('focus', checkDate)
     }
-  }, [state.date])
+  }, [mode, state.date])
 
   return { state, flood: floodResult, dispatch }
 }

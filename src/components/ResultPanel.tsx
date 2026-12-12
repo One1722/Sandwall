@@ -4,13 +4,19 @@ import { MAX_ATTEMPTS, SHELL_COUNT, attemptScore, bestAttempt, isPerfect, type A
 
 interface Props {
   attempts: readonly AttemptResult[]
-  puzzleNo: number
+  /** Practice: unlimited retries, nothing to share, no daily summary. */
+  practice?: boolean
+  /** Enables Share (daily and archive). */
+  puzzleNo?: number
+  /** Enables the Stats button (daily only). */
+  onStats?: () => void
+  /** "Today's best" for the daily, "Best" for an archive puzzle. */
+  bestLabel?: string
   over: boolean
   revealed: boolean
   budget: number
   onRebuild: () => void
   onReveal: () => void
-  onStats: () => void
 }
 
 function headline(a: AttemptResult): string {
@@ -27,7 +33,7 @@ function detail(a: AttemptResult): string {
 
 const secondary = 'h-12 w-full rounded-2xl bg-sand text-base font-bold shadow-[0_3px_0_#e2c99a] transition-transform active:translate-y-0.5'
 
-export function ResultPanel({ attempts, puzzleNo, over, revealed, budget, onRebuild, onReveal, onStats }: Props) {
+export function ResultPanel({ attempts, practice, puzzleNo, onStats, bestLabel = "Today's best", over, revealed, budget, onRebuild, onReveal }: Props) {
   const last = attempts[attempts.length - 1]
   const best = bestAttempt(attempts)
   if (!last || !best) return null
@@ -40,7 +46,7 @@ export function ResultPanel({ attempts, puzzleNo, over, revealed, budget, onRebu
       {!over ? (
         <>
           <p className="text-sm text-ink/60">
-            Attempt {attempts.length} of {MAX_ATTEMPTS} used
+            {practice ? 'Practice: try as many times as you like.' : `Attempt ${attempts.length} of ${MAX_ATTEMPTS} used`}
           </p>
           <button type="button" onClick={onRebuild} className={secondary}>
             Rebuild
@@ -49,7 +55,7 @@ export function ResultPanel({ attempts, puzzleNo, over, revealed, budget, onRebu
       ) : (
         <>
           <p className="text-sm font-bold">
-            Today's best: {attemptScore(best) < 0 ? 'washed away' : `castle saved, ${best.shells}/${SHELL_COUNT} shells`}
+            {bestLabel}: {attemptScore(best) < 0 ? 'washed away' : `castle saved, ${best.shells}/${SHELL_COUNT} shells`}
           </p>
           {revealed ? (
             <p className="text-sm text-ink/70">A perfect wall needs {budget} bags: see the dashed outlines.</p>
@@ -58,12 +64,18 @@ export function ResultPanel({ attempts, puzzleNo, over, revealed, budget, onRebu
               Reveal a perfect wall
             </button>
           )}
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={onStats} className={secondary}>
-              Stats
-            </button>
-            <ShareButton text={buildShareText(puzzleNo, attempts)} className={secondary} />
-          </div>
+          {(onStats || puzzleNo !== undefined) && (
+            <div className="grid grid-flow-col auto-cols-fr gap-2">
+              {onStats && (
+                <button type="button" onClick={onStats} className={secondary}>
+                  Stats
+                </button>
+              )}
+              {puzzleNo !== undefined && (
+                <ShareButton text={buildShareText(puzzleNo, attempts)} className={secondary} />
+              )}
+            </div>
+          )}
         </>
       )}
     </section>

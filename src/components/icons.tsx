@@ -4,12 +4,16 @@ type IconProps = SVGProps<SVGSVGElement>
 
 const base = { viewBox: '0 0 32 32', 'aria-hidden': true, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
 
-/** Sandcastle: crenellated keep, two side towers, arched door and a flag. */
-export function CastleIcon(props: IconProps) {
+/** Sandcastle: crenellated keep, two side towers, arched door and a flag (gold for Unlimited Pass holders). */
+export function CastleIcon({ gold, ...props }: IconProps & { gold?: boolean }) {
   return (
     <svg {...base} {...props}>
       <path d="M16 3v8" className="stroke-ink" strokeWidth="1.6" fill="none" />
-      <path d="M16.8 3.6 23 5.8l-6.2 2.2z" className="fill-sea-deep" />
+      <path
+        d="M16.8 3.6 23 5.8l-6.2 2.2z"
+        className={gold ? 'fill-gold stroke-ink' : 'fill-sea-deep'}
+        strokeWidth={gold ? 0.9 : undefined}
+      />
       <path d="M11 29V15h-.5v-3.5h3V13h2V11.5h3V13h2v-1.5h3V15H21v14z" className="fill-castle stroke-ink" strokeWidth="1.4" />
       <path d="M3 29V19h-.5v-3h3V17h2v-1h3v3H10v10z" className="fill-castle stroke-ink" strokeWidth="1.4" />
       <path d="M29 29V19h.5v-3h-3V17h-2v-1h-3v3H22v10z" className="fill-castle stroke-ink" strokeWidth="1.4" />
@@ -129,6 +133,15 @@ export function SparkleIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
       <path d="M16 2c1.2 7.2 3.8 11.2 14 14-10.2 2.8-12.8 6.8-14 14-1.2-7.2-3.8-11.2-14-14C12.2 13.2 14.8 9.2 16 2z" className="fill-gold stroke-white" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+export function LockIcon(props: IconProps) {
+  return (
+    <svg {...outline} {...props}>
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
   )
 }

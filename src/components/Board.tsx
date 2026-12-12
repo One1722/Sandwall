@@ -8,10 +8,11 @@ interface Props {
   flood: FloodResult | null
   /** The player just watched a result: pop the dry shells and bounce the castle. */
   celebrate: boolean
+  goldFlag?: boolean
   onTap: (index: number) => void
 }
 
-export function Board({ state, flood, celebrate, onTap }: Props) {
+export function Board({ state, flood, celebrate, goldFlag, onTap }: Props) {
   const { puzzle, bags, phase } = state
   const ghosts = ghostCells(state)
   const dryShells =
@@ -47,6 +48,7 @@ export function Board({ state, flood, celebrate, onTap }: Props) {
             outcome={outcome}
             shimmerMs={(i % COLS) * 450}
             ghost={ghosts.includes(i)}
+            goldFlag={goldFlag}
             onClick={tappable ? () => onTap(i) : undefined}
           />
         )

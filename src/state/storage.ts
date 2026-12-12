@@ -18,3 +18,11 @@ export function setItem(name: string, value: unknown): void {
     // Storage unavailable or full: the game still works, it just won't persist.
   }
 }
+
+export function removeItem(name: string): void {
+  try {
+    localStorage.removeItem(PREFIX + name)
+  } catch {
+    // Nothing to do.
+  }
+}

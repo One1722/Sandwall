@@ -31,7 +31,9 @@ src/state/
   storage.ts             tiny get/set, try/catch + JSON safety, keys "sandwall:v1:*"
   gameReducer.ts         reducer, phases, daily save/restore
   useGame.ts             useReducer hook: persistence, flood timer, midnight rollover
-src/components/          UI only (Board, Tile, Header, BagCounter, AttemptDots, TideButton, ResultPanel, icons)
+src/state/entitlements.ts  hasPass / canPlayPractice / canOpenArchive / shouldShowAds + useEntitlements()
+src/lib/license.ts       license key verifiers (local format check, remote stub), storage, activate/clear
+src/components/          UI only (Board, Tile, Header, GameScreen, NavTabs, PracticeView, ArchiveView, PassModal, AdSlot, ...)
 src/index.css            Tailwind import + @theme (palette, shadows, animations)
 ```
 
@@ -61,4 +63,9 @@ src/index.css            Tailwind import + @theme (palette, shadows, animations)
 ## Rules for Claude
 - **Never add a backend or third-party scripts without being asked.**
 - No external fonts/images/CDNs. Keep dependencies minimal; no state-management libraries, router, or UI kits.
-- Placeholder features (help, stats, sound buttons, `CHECKOUT_URL`, `ADS_ENABLED`, `LICENSE_MODE`) are wired up later, only when asked.
+- `CHECKOUT_URL`, `ADS_ENABLED` and `LICENSE_MODE = 'remote'` stay off until asked. No ad scripts, no `functions/` folder yet.
+
+## Modes and Unlimited Pass
+- `GameState.mode`: `daily | archive | practice`. Archive saves under `archive:<date>` and never touches stats/streak; practice is never saved and has unlimited retries (`isOver` is always false).
+- Views are `daily | practice | archive` in `App.tsx` (no router; mirrored in `location.hash`). The daily game hook lives in `App` so stats and midnight rollover work from any tab.
+- Free: daily + 1 practice board/day (consumed on first tide release). Pass (`sandwall:v1:license`): unlimited practice, archive, no ads, gold castle flag.

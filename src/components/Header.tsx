@@ -17,19 +17,34 @@ function IconButton({ label, pressed, onClick, children }: { label: string; pres
 }
 
 interface Props {
-  puzzleNo: number
+  /** Small pill next to the title: "#12", "Practice" or "Archive". */
+  badge: string
+  pass: boolean
+  onPass: () => void
   muted: boolean
   onHelp: () => void
   onStats: () => void
   onToggleMute: () => void
 }
 
-export function Header({ puzzleNo, muted, onHelp, onStats, onToggleMute }: Props) {
+export function Header({ badge, pass, onPass, muted, onHelp, onStats, onToggleMute }: Props) {
   return (
     <header className="glass flex items-center justify-between rounded-2xl py-0.5 pr-1 pl-4">
-      <div className="flex items-baseline gap-2">
-        <h1 className="text-2xl font-extrabold tracking-tight">{CONFIG.GAME_NAME}</h1>
-        <span className="rounded-full bg-sand px-2 py-0.5 text-sm font-bold text-ink/70">#{puzzleNo}</span>
+      <div className="flex flex-col items-start">
+        <div className="flex items-baseline gap-2">
+          <h1 className="text-2xl font-extrabold tracking-tight">{CONFIG.GAME_NAME}</h1>
+          <span className="rounded-full bg-sand px-2 py-0.5 text-sm font-bold text-ink/70">{badge}</span>
+        </div>
+        {pass && (
+          <button
+            type="button"
+            onClick={onPass}
+            aria-label="Unlimited Pass active"
+            className="-mt-0.5 mb-1 rounded-full bg-gold px-2 text-[11px] leading-5 font-extrabold"
+          >
+            Unlimited ✓
+          </button>
+        )}
       </div>
       <div className="flex">
         <IconButton label="How to play" onClick={onHelp}>

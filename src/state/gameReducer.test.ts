@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MAX_ATTEMPTS } from '../game/attempts'
 import { indicesOf } from '../game/board'
-import { canReveal, ghostCells, initGame, reducer, saveDaily, type Action, type GameState } from './gameReducer'
+import { canReveal, ghostCells, initGame, initPractice, reducer, saveGame, savedBestScore, type Action, type GameState } from './gameReducer'
 
 // Minimal in-memory localStorage so persistence can be tested under node.
 function stubStorage() {
@@ -122,7 +122,7 @@ describe('persistence', () => {
     const start = initGame(DATE)
     const sand = sandOnly(start)
     const s = run(start, { type: 'toggle', index: sand[0] }, { type: 'release' }, { type: 'floodDone' })
-    saveDaily(s)
+    saveGame(s)
     const restored = initGame(DATE)
     expect(restored.phase).toBe('result')
     expect(restored.bags).toEqual(s.bags)
@@ -131,7 +131,7 @@ describe('persistence', () => {
 
   it('a refresh mid-flood lands on the result without losing the attempt', () => {
     const s = run(initGame(DATE), { type: 'release' })
-    saveDaily(s)
+    saveGame(s)
     const restored = initGame(DATE)
     expect(restored.phase).toBe('result')
     expect(restored.attempts).toHaveLength(1)
@@ -147,7 +147,43 @@ describe('persistence', () => {
 
   it('does not throw when storage is unavailable', () => {
     vi.stubGlobal('localStorage', undefined)
-    expect(() => saveDaily(initGame(DATE))).not.toThrow()
+    expect(() => saveGame(initGame(DATE))).not.toThrow()
     expect(initGame(DATE).phase).toBe('building')
+  })
+})
+
+describe('archive and practice modes', () => {
+  it('archive saves under its own key and leaves the daily untouched', () => {
+    const data = stubStorage()
+    const s = initGame(DATE, 'archive')
+    saveGame(s)
+    expect([...data.keys()]).toEqual(['sandwall:v1:archive:' + DATE])
+    expect(initGame(DATE).attempts).toEqual([])
+  })
+
+  it('archive follows the 3-attempt rules, practice never ends and never saves', () => {
+    const data = stubStorage()
+    let a = initGame(DATE, 'archive')
+    let p = initPractice(DATE, a.puzzle)
+    for (let i = 0; i < 4; i++) {
+      p = run(p, { type: 'release' }, { type: 'floodDone' }, { type: 'rebuild' })
+      a = run(a, { type: 'release' }, { type: 'floodDone' }, { type: 'rebuild' })
+    }
+    expect(a.attempts).toHaveLength(3) // archive stops after 3 (rebuild is refused once over)
+    expect(a.phase).toBe('done')
+    expect(p.phase).toBe('building')
+    expect(p.attempts).toHaveLength(4)
+    expect(canReveal(p)).toBe(false)
+    saveGame(p)
+    expect(data.size).toBe(0)
+  })
+
+  it('savedBestScore reads the best saved attempt', () => {
+    stubStorage()
+    expect(savedBestScore('archive', DATE)).toBeNull()
+    const s = run(initGame(DATE, 'archive'), { type: 'release' })
+    saveGame(s)
+    expect(savedBestScore('archive', DATE)).toBe(s.attempts[0].saved ? s.attempts[0].shells : -1)
+    expect(savedBestScore('daily', DATE)).toBeNull()
   })
 })

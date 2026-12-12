@@ -21,13 +21,15 @@ interface Props {
   shimmerMs: number
   /** Part of the revealed perfect wall. */
   ghost: boolean
+  /** Unlimited Pass supporter perk. */
+  goldFlag?: boolean
   onClick?: () => void
 }
 
 const icon = 'size-[72%] drop-shadow-[0_1px_0_rgb(0_0_0/0.12)]'
 const after = (ms: number) => ({ animationDelay: `${ms}ms` })
 
-export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shimmerMs, ghost, onClick }: Props) {
+export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shimmerMs, ghost, goldFlag, onClick }: Props) {
   const colour =
     type === 'sea' ? 'bg-sea-deep' : type === 'rock' ? 'bg-rock' : flooded ? 'bg-sea shadow-tile-wet' : 'bg-sand'
 
@@ -49,6 +51,7 @@ export function Tile({ type, label, hasBag, flooded, delayMs, foam, outcome, shi
       {type === 'rock' && <RockIcon className={icon} />}
       {type === 'castle' && (
         <CastleIcon
+          gold={goldFlag}
           className={`${icon} ${outcome?.kind === 'castle' ? 'animate-castle-bounce' : ''}`}
           style={outcome?.kind === 'castle' ? after(outcome.delayMs) : undefined}
         />
